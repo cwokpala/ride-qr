@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ride Request</title>
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --card: #151820;
+        --muted: #a7b0c0;
+        --text: #eef2ff;
+        --border: rgba(255, 255, 255, 0.08);
+        --primary: #22c55e;
+        --primaryText: #052e14;
+        --secondary: #2a2f3a;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        --radius: 16px;
+        --max: 720px;
+        --gap: 14px;
+        --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(
+            1000px 600px at 20% -10%,
+            rgba(34, 197, 94, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 650px at 110% 10%,
+            rgba(99, 102, 241, 0.18),
+            transparent 55%
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.35;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 22px 16px 40px;
+      }
+
+      .top {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.5px;
+      }
+      .brand p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .badge {
+        background: rgba(34, 197, 94, 0.18);
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.25);
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--gap);
+        margin-bottom: 16px;
+      }
+
+      .card {
+        background: rgba(21, 24, 32, 0.88);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px 12px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+        min-height: 78px;
+      }
+
+      .card .label {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      .card .value {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .panel {
+        background: rgba(21, 24, 32, 0.88);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .panel h2 {
+        margin: 0 0 4px;
+        font-size: 18px;
+        letter-spacing: -0.2px;
+      }
+      .panel .sub {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--gap);
+      }
+
+      label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: rgba(11, 12, 16, 0.45);
+        color: var(--text);
+        border-radius: 12px;
+        padding: 12px 12px;
+        outline: none;
+        font-size: 14px;
+      }
+
+      textarea {
+        min-height: 88px;
+        resize: vertical;
+      }
+
+      .row2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--gap);
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 14px;
+        padding: 14px 14px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .btn.primary {
+        background: var(--primary);
+        color: var(--primaryText);
+      }
+
+      .btn.secondary {
+        background: var(--secondary);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .fineprint {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .fineprint a {
+        color: #c7d2fe;
+        text-decoration: none;
+      }
+
+      @media (max-width: 560px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .row2 {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- HEADER -->
+      <div class="top">
+        <div class="brand">
+          <h1>Victor Rides</h1>
+          <p>Quick local rides — safe, reliable, and affordable</p>
+        </div>
+        <div class="badge" id="availabilityBadge">Available Now</div>
+      </div>
+
+      <!-- QUICK INFO CARDS -->
+      <div class="cards">
+        <div class="card">
+          <div class="label">Area</div>
+          <div class="value">Owen Sound + nearby</div>
+        </div>
+        <div class="card">
+          <div class="label">Hours</div>
+          <div class="value">7am – 11pm (Daily)</div>
+        </div>
+        <div class="card">
+          <div class="label">Payment</div>
+          <div class="value">Cash / eTransfer</div>
+        </div>
+      </div>
+
+      <!-- MAIN REQUEST PANEL -->
+      <div class="panel">
+        <h2>Request a Ride</h2>
+        <p class="sub">
+          Fill this in, then tap WhatsApp to send your request instantly.
+        </p>
+
+        <div class="grid">
+          <div>
+            <label for="pickup">Pickup location *</label>
+            <input
+              id="pickup"
+              placeholder="e.g., Walmart Owen Sound, 1555 18th Ave E"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="dropoff">Drop-off location *</label>
+            <input
+              id="dropoff"
+              placeholder="e.g., Grey Bruce Health Services Hospital"
+              required
+            />
+          </div>
+
+          <div class="row2">
+            <div>
+              <label for="timeMode">Pickup time</label>
+              <select id="timeMode">
+                <option value="now">Now</option>
+                <option value="schedule">Schedule</option>
+              </select>
+            </div>
+            <div>
+              <label for="pickupTime">If scheduled, what time?</label>
+              <input id="pickupTime" type="time" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div>
+              <label for="passengers">Passengers</label>
+              <select id="passengers">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+              </select>
+            </div>
+            <div>
+              <label for="luggage">Luggage</label>
+              <select id="luggage">
+                <option value="none">None</option>
+                <option value="small">Small bag</option>
+                <option value="medium">1–2 bags</option>
+                <option value="large">Large luggage</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="notes">Notes (optional)</label>
+            <textarea
+              id="notes"
+              placeholder="e.g., I’m at the back entrance, I have a child seat, etc."
+            ></textarea>
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="actions">
+            <button class="btn primary" id="whatsAppBtn">
+              Request on WhatsApp
+            </button>
+            <button class="btn secondary" id="callBtn">Call Driver</button>
+          </div>
+
+          <div class="fineprint">
+            Tip: Share your pickup + drop-off with a friend for safety.<br />
+            By requesting a ride, you agree to be contacted about this request.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ✅ EDIT THESE TWO VALUES ONLY
+      const DRIVER_WHATSAPP_NUMBER_E164 = "+14376637035"; // e.g. +14165551234
+      const DRIVER_PHONE_TEL = "+14376637035  "; // same as above
+
+      function buildMessage() {
+        const pickup = document.getElementById("pickup").value.trim();
+        const dropoff = document.getElementById("dropoff").value.trim();
+        const timeMode = document.getElementById("timeMode").value;
+        const pickupTime = document.getElementById("pickupTime").value;
+        const passengers = document.getElementById("passengers").value;
+        const luggage = document.getElementById("luggage").value;
+        const notes = document.getElementById("notes").value.trim();
+
+        const when =
+          timeMode === "now"
+            ? "Now"
+            : pickupTime
+            ? `Scheduled: ${pickupTime}`
+            : "Scheduled: (time not set)";
+
+        let message =
+          `Hi Victor, I’d like to request a ride.\n` +
+          `Pickup: ${pickup || "(not provided)"}\n` +
+          `Drop-off: ${dropoff || "(not provided)"}\n` +
+          `When: ${when}\n` +
+          `Passengers: ${passengers}\n` +
+          `Luggage: ${luggage}`;
+
+        if (notes) message += `\nNotes: ${notes}`;
+        return message;
+      }
+
+      function validateRequired() {
+        const pickup = document.getElementById("pickup").value.trim();
+        const dropoff = document.getElementById("dropoff").value.trim();
+        if (!pickup || !dropoff) {
+          alert("Please enter both pickup and drop-off locations.");
+          return false;
+        }
+        return true;
+      }
+
+      document.getElementById("whatsAppBtn").addEventListener("click", () => {
+        if (!validateRequired()) return;
+        const text = encodeURIComponent(buildMessage());
+        // wa.me format requires number without plus sign sometimes; using api.whatsapp.com works broadly.
+        const url = `https://api.whatsapp.com/send?phone=${encodeURIComponent(
+          DRIVER_WHATSAPP_NUMBER_E164
+        )}&text=${text}`;
+        window.location.href = url;
+      });
+
+      document.getElementById("callBtn").addEventListener("click", () => {
+        window.location.href = `tel:${DRIVER_PHONE_TEL}`;
+      });
+    </script>
+  </body>
+</html>
